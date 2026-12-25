@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дипломный стенд DevOps</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #eaf3f7;
+      background: #101e2b;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    main {
+      width: min(100%, 38rem);
+      box-sizing: border-box;
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background: #192b3a;
+      border-left: 4px solid #6be4bd;
+      border-radius: .75rem;
+    }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; }
+    p { margin: 0; color: #bad1dc; }
+    a { display: inline-block; margin-top: 1rem; color: #91f0d0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Дипломный стенд DevOps</h1>
+    <p>Тестовое приложение. Статическую страницу отдаёт nginx внутри Docker-контейнера.</p>
+    <a href="/healthz">Проверить состояние приложения</a>
+  </main>
+</body>
+</html>
