@@ -30,10 +30,25 @@ jobs:
           image="$IMAGE:sha-$GITHUB_SHA"
           docker run --rm "$image" nginx -t
           docker run -d --name test-app -p 127.0.0.1:8080:80 "$image"
-          trap 'docker rm -f test-app' EXIT
-          curl -fsS --retry 5 --retry-connrefused --retry-delay 1 \
-            http://127.0.0.1:8080/healthz | grep -Fx ok
-          curl -fsS http://127.0.0.1:8080/ | grep -Fi '<html'
+          cleanup() {
+            if [ "$?" -ne 0 ]; then
+              docker logs test-app
+            fi
+            docker rm -f test-app
+          }
+          trap cleanup EXIT
+
+          for attempt in {1..30}; do
+            if response=$(curl -fsS --max-time 2 http://127.0.0.1:8080/healthz) && [[ "$response" == ok ]]; then
+              break
+            fi
+            if [[ "$attempt" == 30 || "$(docker inspect -f '{{.State.Running}}' test-app)" != true ]]; then
+              echo "::error::nginx did not become ready"
+              exit 1
+            fi
+            sleep 1
+          done
+          curl -fsS --max-time 5 http://127.0.0.1:8080/ | grep -Fi '<html'
 
       - name: Push to Docker Hub
         shell: bash
